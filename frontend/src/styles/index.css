@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #6366f1;
+  --color-brand-secondary: #10b981;
+  --color-brand-accent: #f43f5e;
+  /* Light Theme Palette */
+  --color-brand-bg: #f8fafc;
+  --color-brand-surface: #ffffff;
+  --color-brand-border: rgba(0, 0, 0, 0.05);
+  
+  --font-outfit: "Outfit", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-slate-800 font-outfit antialiased selection:bg-brand-primary/20 selection:text-brand-primary;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.04)] rounded-3xl transition-all duration-300;
+  }
+
+  .glass-input {
+    @apply bg-slate-50 border border-slate-200 focus:border-brand-primary focus:bg-white focus:ring-4 focus:ring-brand-primary/10 rounded-2xl p-3 transition-all outline-none text-slate-700 placeholder:text-slate-400;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-brand-primary to-blue-500 hover:shadow-2xl hover:shadow-brand-primary/25 text-white font-bold px-6 py-3 rounded-2xl transition-all active:scale-95 flex items-center justify-center gap-2;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-slate-100 text-slate-600 hover:text-brand-primary font-bold px-5 py-2.5 rounded-2xl transition-all flex items-center justify-center gap-2;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+  }
+
+  /* Animated Mesh Background */
+  .mesh-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-color: #f8fafc;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+      radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+      radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+    /* We'll refine the mesh for light theme in the CSS directly */
+    filter: blur(80px) saturate(1.5);
+    opacity: 0.15;
+    animation: mesh-float 20s ease infinite alternate;
+  }
+
+  @keyframes mesh-float {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.1) translate(20px, 20px); }
+  }
+
+  /* Precise Editor Styles for Navigation */
+  .latex-editor textarea, 
+  .latex-editor pre {
+    line-height: 24px !important;
+  }
+}

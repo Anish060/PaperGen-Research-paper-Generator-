@@ -1,0 +1,22 @@
+# Node dependencies
+node_modules/
+**/node_modules/
+
+# Environment files
+.env
+.env.example
+backend/.env
+backend/.env.example
+
+# Temporary files
+backend/tmp/
+backend/uploads/
+
+# Build artifacts
+frontend/dist/
+frontend/build/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
